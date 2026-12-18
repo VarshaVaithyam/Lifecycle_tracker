@@ -1,0 +1,10 @@
+<div class="child-container">
+  <h3>{{ childName }}</h3>
+  @if (showGrandchild) {
+    <app-grandchild [grandchildName]="childName + ' - Grandchild'"></app-grandchild>
+  }
+  <button (click)="notifyParent()">Send Message to Parent</button>
+  <button (click)="changeNormalVariable()">Change Normal Variable</button>
+<p>Normal Variable: {{ normalVariable }}</p>
+<p>Object Property: {{ childDetails.name }}</p>
+</div>

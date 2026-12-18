@@ -1,0 +1,17 @@
+<div class="parent-container">
+  <h2 #parentHeading>{{ parentName }}</h2>
+  <ng-content></ng-content>
+  <button (click)="addChild()">Add Child</button>
+  <button (click)="removeChild()">Remove Child</button>
+  <button (click)="updateChild()">Update Child Input</button>
+  <button (click)="mutateObjectProperty()">Mutate Object Property</button>
+  @for (child of children; track child.name) {
+    <app-child
+      [childName]="child.name"
+      [showGrandchild]="child.showGrandchild"
+      [childDetails]="childDetails"
+      (childEvent)="receiveMessage($event)">
+    </app-child>
+  }
+  <p><strong>Message from Child:</strong> {{ receivedMessage }}</p>
+</div>
