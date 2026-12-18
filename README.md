@@ -1,10 +1,10 @@
 # Angular Lifecycle Hooks – Parent & Child Components
 
-1. Introduction
+1.Introduction
 This project is developed to understand and demonstrate Angular component lifecycle hooks using multiple parent, child, and grandchild components.
 I created an interactive Angular application to observe how components are initialized, updated, checked, and destroyed. The application also displays lifecycle events with timestamps in a dashboard.
 
-2. Component Hierarchy
+2.Component Hierarchy
 The application follows the required component structure:
 AppComponent
 │
@@ -19,14 +19,14 @@ AppComponent
         └── GrandChildComponent 2
 ```
 
-3. Technologies Used
+3.Technologies Used
 - Angular
 - TypeScript
 - HTML
 - SCSS
 - RxJS
 
-4. Features Implemented
+4.Features Implemented
 - Implemented all eight Angular lifecycle hooks.
 - Added console logs containing component names, lifecycle hook names, and timestamps.
 - Used `@Input()` for parent-to-child communication.
@@ -39,7 +39,7 @@ AppComponent
 - Created a shared lifecycle service to collect events from all components.
 - Developed a dashboard to display lifecycle logs and timestamps.
 
-5. Lifecycle Hooks
+5.Lifecycle Hooks
 The following eight lifecycle hooks are implemented:
 - ngOnChanges(): Called when an input property changes. 
 - ngOnInit(): Called once after initial input properties are initialized. 
@@ -50,7 +50,7 @@ The following eight lifecycle hooks are implemented:
 - ngAfterViewChecked(): Called after the component view is checked. 
 - ngOnDestroy(): Called just before a component is destroyed. 
 
-6. Experiments and Observations
+6.Experiments and Observations
 
 1. Which lifecycle hook executes first?
 For a component receiving input values, ngOnChanges() is the first lifecycle hook to execute. The constructor runs before lifecycle hooks, but it is not a lifecycle hook.
@@ -82,7 +82,7 @@ ngDoCheck() executes during Angular change detection cycles. It can execute mult
 10. What is the difference between constructor and ngOnInit()?
 The constructor executes when the component instance is created and is mainly used for dependency injection.ngOnInit() executes once after Angular initializes the component's input properties. It is generally used for component initialization logic.
 
-7. Lifecycle Event Dashboard
+7.Lifecycle Event Dashboard
 A shared LifecycleService is used to collect lifecycle events from Parent, Child, and Grandchild components.
 Each event contains:
 -Component Name
@@ -90,7 +90,7 @@ Each event contains:
 - Execution Timestamp
 The dashboard displays the collected events in a table and also provides a button to clear the logs.
 
-8. How to Run the Application
+8.How to Run the Application
 Step 1: Install the project dependencies.
 npm install
 Step 2: Start the Angular development server.
@@ -111,6 +111,6 @@ http://localhost:4200
 - parent_removal.png: Shows the parent component removal behavior and corresponding lifecycle events.
 - toggle_parent.png: Demonstrates toggling the visibility of Parent Component 2 using CSS without destroying the component.
 
-10. Conclusion
+10.Conclusion
 Through this project, I understood how Angular manages component creation, input changes, change detection, content projection, view initialization, and component destruction.
 By implementing the lifecycle hooks in multiple components and observing their execution through console logs and the dashboard, I gained practical knowledge of Angular component lifecycle and parent-child communication.
